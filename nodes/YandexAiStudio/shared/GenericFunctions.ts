@@ -21,6 +21,7 @@ export function createVectorStoreApiClient(
 	return new OpenAI({
 		apiKey: credentials.apiKey as string,
 		baseURL: baseUrl,
+		project: credentials.folderId as string,
 		defaultHeaders,
 	});
 }

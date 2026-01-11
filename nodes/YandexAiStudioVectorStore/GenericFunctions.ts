@@ -164,7 +164,7 @@ export async function loadVectorStores(
 	this: ILoadOptionsFunctions,
 	filter?: string,
 ): Promise<INodeListSearchResult> {
-	const credentials = await this.getCredentials('yandexCloudGptApi');
+	const credentials = await this.getCredentials('yandexOpenAIApi');
 	const client = createVectorStoreApiClient(credentials);
 
 	try {
@@ -188,9 +188,14 @@ export async function loadVectorStores(
 
 		return { results };
 	} catch (error: any) {
+		// Extract detailed error information
+		const errorMessage = error.message || 'Unknown error';
+		const errorStatus = error.status || error.response?.status || 'No status';
+		const errorBody = error.error || error.response?.data || error.response?.body || 'No body';
+
 		throw new NodeOperationError(
 			this.getNode(),
-			`Failed to load vector stores: ${error.message}`,
+			`Failed to load vector stores: ${errorStatus} "${errorMessage}". Details: ${JSON.stringify(errorBody)}`,
 		);
 	}
 }
