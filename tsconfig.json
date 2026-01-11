@@ -38,5 +38,5 @@
 		"types/**/*.ts",
 		"package.json"
 	],
-	"exclude": []
+	"exclude": ["nodes/Agent/**/*"]
 }

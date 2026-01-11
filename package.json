@@ -43,7 +43,10 @@
     ],
     "nodes": [
       "dist/nodes/YandexAiStudioFile/YandexAiStudioFile.node.js",
-      "dist/nodes/YandexAiStudioVectorStore/YandexAiStudioVectorStore.node.js"
+      "dist/nodes/YandexAiStudioVectorStore/YandexAiStudioVectorStore.node.js",
+      "dist/nodes/YandexAiResponsesApi/YandexAiResponsesApi.node.js",
+      "dist/nodes/YandexWebSearchTool/YandexWebSearchTool.node.js",
+      "dist/nodes/YandexFileSearchTool/YandexFileSearchTool.node.js"
     ]
   },
   "devDependencies": {
@@ -68,9 +71,14 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "openai": "^6.15.0"
+    "@langchain/classic": "^1.0.7",
+    "@langchain/openai": "^1.2.0",
+    "openai": "^6.15.0",
+    "zod": "4.2.1",
+    "zod-to-json-schema": "^3.25.1"
   },
   "peerDependencies": {
-    "n8n-workflow": "*"
+    "n8n-workflow": "*",
+    "zod": "^3.25.0 || ^4.0.0"
   }
 }
